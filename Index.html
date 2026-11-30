@@ -2,42 +2,54 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA Sebastián</title>
+<title>SebastiánV2 - IA</title>
 <style>
   body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ff0055,#ff8a00,#ffe600,#00e676,#00b0ff,#7c4dff);background-size:400% 400%;animation:fondo 8s infinite;}
   @keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .caja{max-width:420px;margin:15px auto;background:white;border-radius:25px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .header{background:linear-gradient(90deg,#ff0055,#ff6a00);color:white;padding:18px;text-align:center}
-  .header h1{margin:0;font-size:26px}
+  .caja{max-width:420px;margin:12px auto;background:white;border-radius:25px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .header{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:white;padding:18px;text-align:center}
+  .header h1{margin:0;font-size:28px}
   .header p{margin:2px;font-size:13px;opacity:.9}
-  #chat{height:380px;overflow-y:auto;padding:12px;background:#fff8f0}
+  .apibox{background:#eef2ff;padding:12px;border-bottom:3px dashed #7c4dff}
+  .apibox label{font-size:12px;font-weight:bold;color:#7c4dff}
+  .apibox input{width:100%;padding:10px;border:2px solid #7c4dff;border-radius:12px;margin-top:5px;box-sizing:border-box}
+  .apibox button{width:100%;margin-top:8px;background:#00c853;color:white;border:none;padding:10px;border-radius:12px;font-weight:bold}
+  #chat{height:340px;overflow-y:auto;padding:12px;background:#f8f9ff}
   .yo{background:#00b0ff;color:white;padding:10px 14px;border-radius:18px 18px 2px 18px;margin:8px 0;margin-left:60px;text-align:right}
-  .sebas{background:linear-gradient(90deg,#ff0055,#ff8a00);color:white;padding:10px 14px;border-radius:18px 18px 18px 2px;margin:8px 0;margin-right:60px}
+  .sebas{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:white;padding:10px 14px;border-radius:18px 18px 18px 2px;margin:8px 0;margin-right:60px}
   .abajo{display:flex;padding:10px;background:#f1f1f1;gap:8px}
-  input{flex:1;border:2px solid #ff0055;border-radius:20px;padding:12px;outline:none}
-  button{background:linear-gradient(90deg,#00e676,#00b0ff);border:none;color:white;font-weight:bold;padding:12px 18px;border-radius:20px}
-  .botones{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px;background:#fff8f0}
-  .botones span{background:#ffe600;padding:6px 10px;border-radius:15px;font-size:12px;font-weight:bold}
+  .abajo input{flex:1;border:2px solid #7c4dff;border-radius:20px;padding:12px;outline:none}
+  .abajo button{background:linear-gradient(90deg,#7c4dff,#00b0ff);border:none;color:white;font-weight:bold;padding:12px 16px;border-radius:20px}
+  .estado{font-size:12px;text-align:center;padding:4px}
+  .botones{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#f8f9ff}
+  .botones span{background:#e0e7ff;padding:6px 10px;border-radius:15px;font-size:12px;font-weight:bold;color:#4338ca}
 </style>
 </head>
 <body>
 
 <div class="caja">
   <div class="header">
-    <h1>🤖 IA SEBASTIÁN</h1>
-    <p>🌮 RappiHuatabampo • Huatabampo, Sonora</p>
-    <p>🟢 En línea - Contesta al instante, jefe</p>
+    <h1>🤖 SEBASTIÁNV2</h1>
+    <p>Tu asistente personal • Huatabampo, Sonora</p>
+    <p>🟢 En línea</p>
+  </div>
+
+  <div class="apibox">
+    <label>🔑 TU CLAVE API DE CLOUD - PÉGALA AQUÍ, JEFE:</label>
+    <input id="apiKey" type="password" placeholder="AIza... pega tu clave aquí, jefe">
+    <button onclick="guardarClave()">💾 GUARDAR CLAVE</button>
+    <div id="estado" class="estado">⚠️ Sin clave todavía, jefe</div>
   </div>
 
   <div class="botones">
-    <span>🌮 Pedir Tacos</span>
-    <span>🍕 Pedir Pizza</span>
-    <span>🏍️ Ser Repartidor</span>
-    <span>🏪 Registrar Local</span>
+    <span>💻 Código</span>
+    <span>📚 Tarea</span>
+    <span>💡 Ideas</span>
+    <span>🎮 Juegos</span>
   </div>
 
   <div id="chat">
-    <div class="sebas">Qué onda, jefe! Soy Sebastián IA 🤖🌈 ¿Qué pedimos hoy, jefe? ¿Tacos, pizza o mariscos, jefe?</div>
+    <div class="sebas">Qué onda, jefe! Soy SebastiánV2 🤖✨ Tu IA personal, jefe. Pega tu clave arriba y platicamos de lo que quieras, jefe.</div>
   </div>
 
   <div class="abajo">
@@ -47,15 +59,30 @@
 </div>
 
 <script>
-const API_KEY = "PEGA_AQUI_TU_API_KEY";
+let guardada = localStorage.getItem('sebas_api');
+if(guardada){
+  document.getElementById('apiKey').value = guardada;
+  document.getElementById('estado').innerHTML = "✅ Clave guardada, jefe. Ya puedes platicar.";
+  document.getElementById('estado').style.color = "green";
+}
+function guardarClave(){
+  let k = document.getElementById('apiKey').value.trim();
+  if(!k){ alert("Pega tu clave primero, jefe"); return; }
+  localStorage.setItem('sebas_api', k);
+  document.getElementById('estado').innerHTML = "✅ Clave guardada, jefe. Ya quedó.";
+  document.getElementById('estado').style.color = "green";
+  alert("Listo, jefe, clave guardada!");
+}
 async function hablar(){
   let texto = document.getElementById('msg').value;
+  let API_KEY = document.getElementById('apiKey').value.trim() || localStorage.getItem('sebas_api');
+  if(!API_KEY){ alert("Falta tu clave, jefe. Pégala arriba, jefe."); return; }
   if(!texto) return;
   document.getElementById('chat').innerHTML += `<div class="yo">${texto}</div>`;
   document.getElementById('msg').value = "";
   let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
     method:'POST',headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({contents:[{parts:[{text:`Eres Sebastián, de Huatabampo. Hablas con puro jefe, eres buena onda, con emojis y colores, eres dueño de RappiHuatabampo. Usuario dice: ${texto}` }]}]})
+    body: JSON.stringify({contents:[{parts:[{text:`Eres SebastiánV2, asistente personal de Sebastián de Huatabampo. Hablas con puro jefe, buena onda, con emojis, ayudas con código, tareas, ideas y juegos. Usuario dice: ${texto}` }]}]})
   });
   let data = await res.json();
   let r = data.candidates[0].content.parts[0].text;
