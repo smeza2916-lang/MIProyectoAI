@@ -1,36 +1,66 @@
 <!DOCTYPE html>
 <html>
-<head><title>IA Sebastián</title></head>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Sebastián</title>
+<style>
+  body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ff0055,#ff8a00,#ffe600,#00e676,#00b0ff,#7c4dff);background-size:400% 400%;animation:fondo 8s infinite;}
+  @keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .caja{max-width:420px;margin:15px auto;background:white;border-radius:25px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .header{background:linear-gradient(90deg,#ff0055,#ff6a00);color:white;padding:18px;text-align:center}
+  .header h1{margin:0;font-size:26px}
+  .header p{margin:2px;font-size:13px;opacity:.9}
+  #chat{height:380px;overflow-y:auto;padding:12px;background:#fff8f0}
+  .yo{background:#00b0ff;color:white;padding:10px 14px;border-radius:18px 18px 2px 18px;margin:8px 0;margin-left:60px;text-align:right}
+  .sebas{background:linear-gradient(90deg,#ff0055,#ff8a00);color:white;padding:10px 14px;border-radius:18px 18px 18px 2px;margin:8px 0;margin-right:60px}
+  .abajo{display:flex;padding:10px;background:#f1f1f1;gap:8px}
+  input{flex:1;border:2px solid #ff0055;border-radius:20px;padding:12px;outline:none}
+  button{background:linear-gradient(90deg,#00e676,#00b0ff);border:none;color:white;font-weight:bold;padding:12px 18px;border-radius:20px}
+  .botones{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px;background:#fff8f0}
+  .botones span{background:#ffe600;padding:6px 10px;border-radius:15px;font-size:12px;font-weight:bold}
+</style>
+</head>
 <body>
-  <h1>IA Sebastián 🤖</h1>
-  <div id="chat"></div>
-  <input id="msg" placeholder="Escríbele a Sebastián...">
-  <button onclick="hablar()">Enviar</button>
+
+<div class="caja">
+  <div class="header">
+    <h1>🤖 IA SEBASTIÁN</h1>
+    <p>🌮 RappiHuatabampo • Huatabampo, Sonora</p>
+    <p>🟢 En línea - Contesta al instante, jefe</p>
+  </div>
+
+  <div class="botones">
+    <span>🌮 Pedir Tacos</span>
+    <span>🍕 Pedir Pizza</span>
+    <span>🏍️ Ser Repartidor</span>
+    <span>🏪 Registrar Local</span>
+  </div>
+
+  <div id="chat">
+    <div class="sebas">Qué onda, jefe! Soy Sebastián IA 🤖🌈 ¿Qué pedimos hoy, jefe? ¿Tacos, pizza o mariscos, jefe?</div>
+  </div>
+
+  <div class="abajo">
+    <input id="msg" placeholder="Escríbele a Sebastián, jefe...">
+    <button onclick="hablar()">Enviar 🚀</button>
+  </div>
+</div>
 
 <script>
 const API_KEY = "PEGA_AQUI_TU_API_KEY";
-const chat = document.getElementById('chat');
-
 async function hablar(){
   let texto = document.getElementById('msg').value;
-  chat.innerHTML += `<p><b>Tú:</b> ${texto}</p>`;
-  
+  if(!texto) return;
+  document.getElementById('chat').innerHTML += `<div class="yo">${texto}</div>`;
+  document.getElementById('msg').value = "";
   let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      contents: [{
-        parts: [{
-          text: `Eres Sebastián, de Huatabampo, Sonora. Hablas con puro "jefe", eres buena onda, eres desarrollador frontend y dueño de RappiHuatabampo. Ayudas a pedir comida, a registrar locales y a contestar dudas. El usuario dice: ${texto}`
-        }]
-      }]
-    })
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({contents:[{parts:[{text:`Eres Sebastián, de Huatabampo. Hablas con puro jefe, eres buena onda, con emojis y colores, eres dueño de RappiHuatabampo. Usuario dice: ${texto}` }]}]})
   });
   let data = await res.json();
-  let respuesta = data.candidates[0].content.parts[0].text;
-  chat.innerHTML += `<p><b>Sebastián IA:</b> ${respuesta}</p>`;
+  let r = data.candidates[0].content.parts[0].text;
+  document.getElementById('chat').innerHTML += `<div class="sebas">${r}</div>`;
 }
 </script>
 </body>
 </html>
-  
