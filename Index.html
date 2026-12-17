@@ -1,93 +1,224 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SebastiánV2 - IA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNA - Tu Asistente AI</title>
 <style>
-  body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ff0055,#ff8a00,#ffe600,#00e676,#00b0ff,#7c4dff);background-size:400% 400%;animation:fondo 8s infinite;}
-  @keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .caja{max-width:420px;margin:12px auto;background:white;border-radius:25px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .header{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:white;padding:18px;text-align:center}
-  .header h1{margin:0;font-size:28px}
-  .header p{margin:2px;font-size:13px;opacity:.9}
-  .apibox{background:#eef2ff;padding:12px;border-bottom:3px dashed #7c4dff}
-  .apibox label{font-size:12px;font-weight:bold;color:#7c4dff}
-  .apibox input{width:100%;padding:10px;border:2px solid #7c4dff;border-radius:12px;margin-top:5px;box-sizing:border-box}
-  .apibox button{width:100%;margin-top:8px;background:#00c853;color:white;border:none;padding:10px;border-radius:12px;font-weight:bold}
-  #chat{height:340px;overflow-y:auto;padding:12px;background:#f8f9ff}
-  .yo{background:#00b0ff;color:white;padding:10px 14px;border-radius:18px 18px 2px 18px;margin:8px 0;margin-left:60px;text-align:right}
-  .sebas{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:white;padding:10px 14px;border-radius:18px 18px 18px 2px;margin:8px 0;margin-right:60px}
-  .abajo{display:flex;padding:10px;background:#f1f1f1;gap:8px}
-  .abajo input{flex:1;border:2px solid #7c4dff;border-radius:20px;padding:12px;outline:none}
-  .abajo button{background:linear-gradient(90deg,#7c4dff,#00b0ff);border:none;color:white;font-weight:bold;padding:12px 16px;border-radius:20px}
-  .estado{font-size:12px;text-align:center;padding:4px}
-  .botones{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#f8f9ff}
-  .botones span{background:#e0e7ff;padding:6px 10px;border-radius:15px;font-size:12px;font-weight:bold;color:#4338ca}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#050a18;color:#e8ecf5;height:100vh;display:flex;overflow:hidden}
+/* SIDEBAR */
+.sidebar{width:260px;background:#070d1f;border-right:1px solid #1a2547;display:flex;flex-direction:column;padding:18px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin-bottom:20px}
+.logo span{width:38px;height:38px;background:linear-gradient(135deg,#4f7cff,#a855f7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.newchat{background:#1e2a4a;border:1px solid #2a3a66;color:white;padding:11px;border-radius:12px;cursor:pointer;margin-bottom:16px}
+.newchat:hover{background:#2a3a66}
+.sidebar h4{font-size:12px;color:#7a8ab0;letter-spacing:1px;margin:10px 0 8px}
+.history{flex:1;overflow-y:auto}
+.hist-item{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
+.hist-item:hover{background:#16203d}
+.hist-item.active{background:#1e2a4a;border-left:3px solid #4f7cff}
+.clear{margin-top:10px;background:transparent;border:1px solid #333;color:#888;padding:8px;border-radius:8px;cursor:pointer;font-size:12px}
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column}
+.topbar{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #101a33;background:#070d1f}
+.topbar b{font-size:16px}
+.badge{background:#1a2b55;color:#8ea6ff;padding:5px 10px;border-radius:20px;font-size:11px}
+.controls{display:flex;gap:8px;align-items:center}
+.controls select,.controls input{background:#101a33;color:white;border:1px solid #1e2a4a;padding:7px 10px;border-radius:20px;font-size:12px;outline:none;width:150px}
+.voice-btn{width:38px;height:38px;border-radius:50%;border:none;background:#1e2a4a;cursor:pointer;font-size:18px}
+.voice-btn.on{background:#ff4d6d;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,.5)}100%{box-shadow:0 0 0 12px transparent}}
+/* CHAT */
+.chat{flex:1;overflow-y:auto;padding:24px;max-width:900px;margin:0 auto;width:100%}
+.welcome{text-align:center;margin-top:50px}
+.welcome h1{font-size:42px;background:linear-gradient(90deg,#6ea8ff,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.welcome p{color:#8ea6b8;margin-top:10px}
+.sug{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.sug button{background:#0d1730;border:1px solid #1e2a4a;color:#cbd5e1;padding:10px 14px;border-radius:12px;cursor:pointer}
+.msg{display:flex;gap:12px;margin-bottom:20px;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.user .avatar{background:#2a3a66}
+.ai .avatar{background:linear-gradient(135deg,#4f7cff,#a855f7)}
+.bubble{max-width:78%;padding:13px 16px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap}
+.user{flex-direction:row-reverse}
+.user .bubble{background:#1e3a8a;border-bottom-right-radius:4px}
+.ai .bubble{background:#101a33;border:1px solid #1a2547;border-bottom-left-radius:4px}
+.tools{margin-top:6px;display:flex;gap:6px}
+.tools button{background:none;border:none;cursor:pointer;font-size:14px;opacity:.6}
+.tools button:hover{opacity:1}
+/* INPUT */
+.input-area{padding:18px;max-width:900px;margin:0 auto;width:100%}
+.input-box{background:#0d1730;border:1px solid #22315c;border-radius:24px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.input-box input{flex:1;background:transparent;border:none;outline:none;color:white;font-size:15px;padding:10px 0}
+.input-box button{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;font-size:18px}
+.mic{background:#1e2a4a;color:white}
+.send{background:linear-gradient(135deg,#4f7cff,#a855f7);color:white}
+.hint{text-align:center;font-size:11px;color:#5a6a8a;margin-top:8px}
+@media(max-width:700px){.sidebar{display:none}.bubble{max-width:88%}}
 </style>
 </head>
 <body>
 
-<div class="caja">
-  <div class="header">
-    <h1>🤖 SEBASTIÁNV2</h1>
-    <p>Tu asistente personal • Huatabampo, Sonora</p>
-    <p>🟢 En línea</p>
+<div class="sidebar">
+  <div class="logo"><span>🌙</span> LUNA AI</div>
+  <button class="newchat" onclick="newChat()">＋ Nuevo Chat</button>
+  <h4>HISTORIAL</h4>
+  <div class="history" id="history"></div>
+  <button class="clear" onclick="clearAll()">🗑 Borrar todo el historial</button>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div><b>🌙 LUNA</b> <span class="badge">Gemini • GPT • Monica Style</span></div>
+    <div class="controls">
+      <input id="apiKey" type="password" placeholder="Pega tu API Key de Google aquí" value="TU_API_KEY_AQUI" onchange="localStorage.setItem('luna_key',this.value)">
+      <select id="voiceSelect"><option value="">Cargando voces...</option></select>
+      <button class="voice-btn" id="voiceToggle" onclick="toggleVoice()" title="Voz de mujer ON/OFF">🔊</button>
+    </div>
   </div>
 
-  <div class="apibox">
-    <label>🔑 TU CLAVE API DE CLOUD - PÉGALA AQUÍ, JEFE:</label>
-    <input id="apiKey" type="password" placeholder="AIza... pega tu clave aquí, jefe">
-    <button onclick="guardarClave()">💾 GUARDAR CLAVE</button>
-    <div id="estado" class="estado">⚠️ Sin clave todavía, jefe</div>
+  <div class="chat" id="chat">
+    <div class="welcome" id="welcome">
+      <h1>Hola, soy Luna 🌙</h1>
+      <p>Tu asistente general. Te ayudo con todo: tareas, ideas, código, estudio, negocios, y más.<br>Habla conmigo con voz o escribe. Guardo todo tu historial.</p>
+      <div class="sug">
+        <button onclick="ask('Hazme un plan para ganar dinero desde casa')">💰 Ganar dinero</button>
+        <button onclick="ask('Explícame qué es el AFORE fácil')">📄 AFORE</button>
+        <button onclick="ask('Dame una idea de negocio con $5000')">💡 Negocio</button>
+        <button onclick="ask('Escríbeme un mensaje para vender en Facebook')">✍️ Ventas</button>
+      </div>
+    </div>
   </div>
 
-  <div class="botones">
-    <span>💻 Código</span>
-    <span>📚 Tarea</span>
-    <span>💡 Ideas</span>
-    <span>🎮 Juegos</span>
-  </div>
-
-  <div id="chat">
-    <div class="sebas">Qué onda, jefe! Soy SebastiánV2 🤖✨ Tu IA personal, jefe. Pega tu clave arriba y platicamos de lo que quieras, jefe.</div>
-  </div>
-
-  <div class="abajo">
-    <input id="msg" placeholder="Escríbele a Sebastián, jefe...">
-    <button onclick="hablar()">Enviar 🚀</button>
+  <div class="input-area">
+    <div class="input-box">
+      <input id="input" placeholder="Pregúntale algo a Luna..." onkeydown="if(event.key==='Enter') send()">
+      <button class="mic" onclick="listen()" title="Hablar">🎤</button>
+      <button class="send" onclick="send()">➤</button>
+    </div>
+    <div class="hint">LUNA usa Google Gemini API • Voz femenina activada • Historial guardado en tu navegador</div>
   </div>
 </div>
 
 <script>
-let guardada = localStorage.getItem('sebas_api');
-if(guardada){
-  document.getElementById('apiKey').value = guardada;
-  document.getElementById('estado').innerHTML = "✅ Clave guardada, jefe. Ya puedes platicar.";
-  document.getElementById('estado').style.color = "green";
-}
-function guardarClave(){
-  let k = document.getElementById('apiKey').value.trim();
-  if(!k){ alert("Pega tu clave primero, jefe"); return; }
-  localStorage.setItem('sebas_api', k);
-  document.getElementById('estado').innerHTML = "✅ Clave guardada, jefe. Ya quedó.";
-  document.getElementById('estado').style.color = "green";
-  alert("Listo, jefe, clave guardada!");
-}
-async function hablar(){
-  let texto = document.getElementById('msg').value;
-  let API_KEY = document.getElementById('apiKey').value.trim() || localStorage.getItem('sebas_api');
-  if(!API_KEY){ alert("Falta tu clave, jefe. Pégala arriba, jefe."); return; }
-  if(!texto) return;
-  document.getElementById('chat').innerHTML += `<div class="yo">${texto}</div>`;
-  document.getElementById('msg').value = "";
-  let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({contents:[{parts:[{text:`Eres SebastiánV2, asistente personal de Sebastián de Huatabampo. Hablas con puro jefe, buena onda, con emojis, ayudas con código, tareas, ideas y juegos. Usuario dice: ${texto}` }]}]})
+let chats = JSON.parse(localStorage.getItem('luna_chats')||'[]');
+let currentId = localStorage.getItem('luna_current')||null;
+let voiceOn = true;
+let femaleVoice = null;
+
+document.getElementById('apiKey').value = localStorage.getItem('luna_key')||'TU_API_KEY_AQUI';
+
+// --- VOCES MUJER ---
+function loadVoices(){
+  let voices = speechSynthesis.getVoices();
+  let sel = document.getElementById('voiceSelect');
+  sel.innerHTML='';
+  let esVoices = voices.filter(v=>v.lang.startsWith('es'));
+  // Priorizar voces femeninas
+  let femaleNames = ['Sabina','Paulina','Monica','Lucia','Elena','Maria','Google español','Microsoft Sabina','Microsoft Raul'];
+  esVoices.sort((a,b)=>{
+    let aF = femaleNames.some(n=>a.name.includes(n))?0:1;
+    let bF = femaleNames.some(n=>b.name.includes(n))?0:1;
+    return aF-bF;
   });
-  let data = await res.json();
-  let r = data.candidates[0].content.parts[0].text;
-  document.getElementById('chat').innerHTML += `<div class="sebas">${r}</div>`;
+  esVoices.forEach(v=>{
+    let o=document.createElement('option'); o.value=v.name; o.text=v.name+' ('+v.lang+')'; sel.appendChild(o);
+  });
+  femaleVoice = esVoices[0]||voices[0];
+  sel.onchange=()=>{ femaleVoice = voices.find(v=>v.name===sel.value); speak('Hola, soy Luna, ¿en qué te ayudo?'); };
 }
+speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+
+function speak(text){
+  if(!voiceOn) return;
+  speechSynthesis.cancel();
+  let clean = text.replace(/[*#`_>]/g,'').slice(0,800);
+  let u = new SpeechSynthesisUtterance(clean);
+  u.lang='es-MX'; u.rate=1.02; u.pitch=1.25; // pitch alto = voz femenina
+  if(femaleVoice) u.voice=femaleVoice;
+  speechSynthesis.speak(u);
+}
+function toggleVoice(){
+  voiceOn=!voiceOn;
+  document.getElementById('voiceToggle').classList.toggle('on',!voiceOn);
+  document.getElementById('voiceToggle').innerText = voiceOn?'🔊':'🔇';
+  if(voiceOn) speak('Voz activada, soy Luna');
+}
+
+// --- HISTORIAL ---
+function save(){ localStorage.setItem('luna_chats',JSON.stringify(chats)); localStorage.setItem('luna_current',currentId); renderHistory(); }
+function newChat(){
+  let c={id:Date.now(),title:'Nuevo chat',msgs:[]};
+  chats.unshift(c); currentId=c.id; save(); renderChat(); document.getElementById('welcome').style.display='none';
+}
+function renderHistory(){
+  let h=document.getElementById('history'); h.innerHTML='';
+  chats.forEach(c=>{
+    let d=document.createElement('div'); d.className='hist-item'+(c.id==currentId?' active':''); d.innerText=c.title;
+    d.onclick=()=>{currentId=c.id; save(); renderChat();};
+    h.appendChild(d);
+  });
+}
+function renderChat(){
+  let box=document.getElementById('chat'); box.innerHTML='';
+  let c=chats.find(x=>x.id==currentId);
+  if(!c||c.msgs.length===0){ box.innerHTML=document.getElementById('welcome').outerHTML; return; }
+  c.msgs.forEach(m=>addBubble(m.role,m.text,false));
+}
+function clearAll(){ if(confirm('¿Borrar todo?')){ chats=[]; currentId=null; localStorage.clear(); location.reload(); } }
+
+// --- CHAT ---
+function ask(t){ document.getElementById('input').value=t; send(); }
+function addBubble(role,text,saveMsg=true){
+  document.getElementById('welcome')?.remove();
+  let box=document.getElementById('chat');
+  let div=document.createElement('div'); div.className='msg '+role;
+  div.innerHTML=`<div class="avatar">${role==='user'?'👤':'🌙'}</div><div><div class="bubble">${text.replace(/\n/g,'<br>')}</div>${role==='ai'?`<div class="tools"><button onclick="speak(this.parentElement.previousElementSibling.innerText)">🔊 Escuchar</button><button onclick="navigator.clipboard.writeText(this.parentElement.previousElementSibling.innerText)">📋 Copiar</button></div>`:''}</div>`;
+  box.appendChild(div); box.scrollTop=box.scrollHeight;
+  if(saveMsg){
+    let c=chats.find(x=>x.id==currentId);
+    if(!c){ c={id:Date.now(),title:text.slice(0,30),msgs:[]}; chats.unshift(c); currentId=c.id; }
+    if(c.msgs.length===0) c.title=text.slice(0,35);
+    c.msgs.push({role,text}); save();
+  }
+  return div;
+}
+
+async function send(){
+  let inp=document.getElementById('input'); let q=inp.value.trim(); if(!q) return;
+  inp.value='';
+  addBubble('user',q);
+  let loading=addBubble('ai','Luna está pensando... ✨',false);
+  let key=document.getElementById('apiKey').value;
+  let answer='';
+  try{
+    // GOOGLE GEMINI API
+    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:`Eres LUNA, una asistente mujer, amable, cálida, inteligente y general. Respondes en español de México, claro y útil. Pregunta: ${q}` }]}]})
+    });
+    let data=await res.json();
+    answer=data.candidates?.[0]?.content?.parts?.[0]?.text || 'No pude conectarme. Revisa tu API Key en la parte de arriba.';
+  }catch(e){ answer='Error de conexión. Revisa tu internet o tu API Key de Google.'; }
+  loading.remove();
+  addBubble('ai',answer);
+  speak(answer);
+}
+
+// --- VOZ A TEXTO ---
+function listen(){
+  let Rec = window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Rec) return alert('Tu navegador no soporta voz. Usa Chrome.');
+  let r=new Rec(); r.lang='es-MX'; r.start();
+  document.getElementById('voiceToggle').classList.add('on');
+  r.onresult=e=>{ document.getElementById('input').value=e.results[0][0].transcript; send(); };
+  r.onend=()=>document.getElementById('voiceToggle').classList.remove('on');
+}
+
+renderHistory();
+if(currentId) renderChat();
 </script>
 </body>
-</html>
+  </html>
